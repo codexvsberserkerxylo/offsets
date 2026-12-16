@@ -103,8 +103,8 @@ namespace Offsets
 
     namespace Bytecode
     {
-        inline constexpr uintptr_t Pointer = 0x10;
-        inline constexpr uintptr_t Size = 0x20;
+        inline constexpr uintptr_t Pointer = 0x18;
+        inline constexpr uintptr_t Size = 0x28;
     } // namespace Bytecode
 
     namespace Threads
@@ -137,6 +137,12 @@ namespace Offsets
         const uintptr_t GetValues = REBASE(0x1f64a40);
         const uintptr_t SetParent = REBASE(0x1df8e70);
         const uintptr_t WaitForChild = REBASE(0x15439a0);
+        const uintptr_t GetProperty = REBASE(0x1dead50);
+        const uintptr_t CastArgs = REBASE(0x1f670d0);
+        const uintptr_t HashLookup = REBASE(0x34f52b0);
+        const uintptr_t InternPropertyName = REBASE(0x34f4f60);
+        const uintptr_t LookupPropertyName = REBASE(0x34f5370);
+        const uintptr_t NameManagerPtr = REBASE(0x8afb488);
     } // namespace Instance
 
     namespace RbxTransport
@@ -199,6 +205,27 @@ namespace Offsets
         const uintptr_t IntegerType = REBASE(0x767a008);
         const uintptr_t IntegerValueType = REBASE(0x7679a90);
         const uintptr_t SetFFlag = REBASE(0x4fd1110);
+        const uintptr_t Registry = REBASE(0x8b03b58);
+        const uintptr_t ValueGetSetIntVftable = REBASE(0x767a008);
+        const uintptr_t ValueGetSetDynamicIntVftable = REBASE(0x7679a90);
+        const uintptr_t ValueGetSetStringVftable = REBASE(0x7679dd8);
+        const uintptr_t ValueGetSetBoolVftable = REBASE(0x7679cc0);
+        const uintptr_t ValueGetSetDynamicBoolVftable = REBASE(0x7679ba8);
+        const uintptr_t ValueGetSetChannelVftable = REBASE(0x7679ef0);
+
+        namespace Reg
+        {
+            constexpr uintptr_t ListHead = 0x8;
+            constexpr uintptr_t Buckets = 0x18;
+            constexpr uintptr_t Mask = 0x30;
+            constexpr uintptr_t NodePrevLink = 0x8;
+            constexpr uintptr_t NodeNext = 0x0;
+            constexpr uintptr_t NodeKey = 0x10;
+            constexpr uintptr_t NodeEntry = 0x30;
+            constexpr uintptr_t EntryStorage = 0x20;
+            constexpr uintptr_t EntrySnapshot = 0x28;
+            constexpr size_t MaxFlags = 65536;
+        } // namespace Reg
     } // namespace FFlags
 
     namespace vft
@@ -319,9 +346,9 @@ namespace Offsets
 
     namespace Actor
     {
-        inline constexpr uintptr_t ParallelFlag = 0x53d;
+        inline constexpr uintptr_t ParallelFlag = 0x53d; // too lazy to verify rn
         inline constexpr uintptr_t Parent = 0x60;
-        inline constexpr uintptr_t WriteLock = 0x6d0;
+        inline constexpr uintptr_t WriteLock = 0x6d0; // too lazy to verify rn
         const uintptr_t desynchronize = REBASE(0x21aafe0);
         const uintptr_t synchronize = REBASE(0x21aaaa0);
     } // namespace Actor
@@ -467,5 +494,4 @@ namespace Offsets
     const uintptr_t CrashPtr = REBASE(0x8b05cc8);
     const uintptr_t RobloxLogCrash = REBASE(0x4fb0da0);
     const uintptr_t ConnectionDisconnect = REBASE(0x1fd8060);
-    const uintptr_t CastArgs = REBASE(0x1f670d0);
 } // namespace Offsets

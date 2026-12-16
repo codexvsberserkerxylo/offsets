@@ -1,5 +1,5 @@
 // dumped by nick (@skiddingonthescene)
-// 0.751.0.7511591
+// version-dd5930ab197f4590
 // date: 2026-12-16 00:33:21
 // success rate: 87.6%
 
@@ -15,6 +15,7 @@ static const uintptr_t hyperion_base = reinterpret_cast<uintptr_t>(GetModuleHand
 namespace Offsets
 {
     inline constexpr const char* LiveChannel = "0.751.0.7511591";
+    inline constexpr const char* LiveHash = "version-dd5930ab197f4590";
 
     namespace Hyperion
     {

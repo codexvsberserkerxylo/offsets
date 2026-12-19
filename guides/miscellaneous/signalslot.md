@@ -2,15 +2,15 @@
 
 this is a guide on how to get the `SignalSlot` struct members (not RVAs)
 
-first press shift + f4, then ctrl + f
+first press `shift + f4`, then `ctrl + f`
 
-then search for 
+then search for
 
 ```RBX::Lua::FunctionScriptSlotImpl<0>::`vftable'``` (or ```RBX::Lua::FunctionScriptSlotImpl<1>::`vftable'``` since its basically the exact same)
 
 then press it.
 
-press ctrl + x to view the xrefs and click the FIRST (and only) xref, press tab to decompile
+press `ctrl + x` to view the xrefs and click the `FIRST` (and only) xref, press `tab` to decompile
 
 you will be somewhere like here:
 

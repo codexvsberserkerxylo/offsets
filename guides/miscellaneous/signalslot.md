@@ -44,7 +44,9 @@ __int64 __fastcall sub_1FDFBE0(__int64 a1, __int64 a2, _OWORD *a3, __int64 a4, _
 }
 ```
 
-so currently it would be:
+the comments show everything
+
+# result
 
 ```cpp
 namespace SignalSlot

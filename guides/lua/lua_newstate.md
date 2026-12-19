@@ -1,8 +1,6 @@
 # lua_newstate
 
-search for the string
-
-`Failed to create Lua state` xref it, decompile
+search for the string `Failed to create Lua state` xref it, decompile
 
 then you will be somewhere like this:
 

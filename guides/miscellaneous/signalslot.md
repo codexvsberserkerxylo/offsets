@@ -6,7 +6,7 @@ first press shift + f4, then ctrl + f
 
 then search for 
 
-`RBX::Lua::FunctionScriptSlotImpl<0>::`vftable'` (or `RBX::Lua::FunctionScriptSlotImpl<1>::`vftable'` since its basically the exact same)
+```RBX::Lua::FunctionScriptSlotImpl<0>::`vftable'``` (or ```RBX::Lua::FunctionScriptSlotImpl<1>::`vftable'``` since its basically the exact same)
 
 then press it.
 

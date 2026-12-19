@@ -1,6 +1,6 @@
 # SignalSlot
 
-this is a guide on how to get the **SignalSlot** struct members (not RVAs)
+this is a guide on how to get the **SignalSlot** struct members
 
 first press **shift + f4**, then **ctrl + f**
 

@@ -25,15 +25,7 @@ and you will be somewhere like this:
 the big decimal offset (`4 numbers`) is the `RequireBypass` offset (press h to turn it into hex),
 
 
-`v29` is `userdata`,
-
-
-`v157[0]` is `identity`,
-
-
-`v157[1]` is `scriptcontext`,
-
-
-the `decimal` in the if before the xref (`360` in my case) is `IsRobloxScript` 
-
-boom now you have the offsets for `RequireBypass, IsRobloxScript, identity, userdata, scriptcontext`
+- `v29` is `userdata`,
+- `v157[0]` is `identity`,
+- `v157[1]` is `scriptcontext`,
+- the `decimal` in the if before the xref (`360` in my case) is `IsRobloxScript` 

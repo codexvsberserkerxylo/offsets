@@ -69,7 +69,7 @@ namespace Offsets
         const uintptr_t Resume = REBASE(0x20ea0b0);
         const uintptr_t ResumeParallelWaitingScripts = REBASE(0x20f2530);
         const uintptr_t TaskQueue = REBASE(0x21798c0);
-        const uintptr_t whjs_step = REBASE(0x20e0fe0);
+        const uintptr_t whsj_step = REBASE(0x20e0fe0);
     } // namespace ScriptContext
 
     namespace BasePart

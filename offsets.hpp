@@ -1,6 +1,6 @@
 // dumped by nick (@skiddingonthescene)
 // version-c1f9d027352b4852
-// date: 2026-12-20 18:18:44
+// date: 2026-12-21 22:23:57
 // success rate: 100.0%
 
 #include <cstdint>
@@ -532,6 +532,12 @@ namespace Offsets
         inline constexpr uintptr_t VTableHolder = 0x10;
         const uintptr_t ManagerPtr = REBASE(0x92aeef0);
     } // namespace FlowEvents
+
+    namespace RenderJob
+    {
+        inline constexpr uintptr_t FakeDataModel = 0x38;
+        inline constexpr uintptr_t RealDataModel = 0x1f8;
+    } // namespace RenderJob
 
     namespace RenderView
     {

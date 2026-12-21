@@ -69,7 +69,6 @@ namespace Offsets
         const uintptr_t Resume = REBASE(0x20ea0b0);
         const uintptr_t ResumeParallelWaitingScripts = REBASE(0x20f2530);
         const uintptr_t TaskQueue = REBASE(0x21798c0);
-        const uintptr_t whsj_step = REBASE(0x20e0fe0);
     } // namespace ScriptContext
 
     namespace BasePart
@@ -217,10 +216,10 @@ namespace Offsets
     {
         inline constexpr uintptr_t payloadLenOff = 0x30;
         inline constexpr uintptr_t rawPayloadDataOff = 0x10;
-        inline constexpr uintptr_t recvSlot = 0x16;
-        inline constexpr uintptr_t sendRawSlot = 0x6;
-        inline constexpr uintptr_t sendSlot = 0x7;
-        inline constexpr uintptr_t slotCount = 0x1d;
+        inline constexpr uintptr_t recvSlot = 22;
+        inline constexpr uintptr_t sendRawSlot = 6;
+        inline constexpr uintptr_t sendSlot = 7;
+        inline constexpr uintptr_t slotCount = 29;
         const uintptr_t Decrypt = REBASE(0x271a3b0);
         const uintptr_t Encrypt = REBASE(0x271a4f0);
         const uintptr_t FailureFallback = REBASE(0x871e808);
@@ -237,9 +236,9 @@ namespace Offsets
 
         namespace Client
         {
-            inline constexpr uintptr_t InterfaceSlotCount = 0xb;
+            inline constexpr uintptr_t InterfaceSlotCount = 11;
             inline constexpr uintptr_t InterfaceVPtrOff = 0x98;
-            inline constexpr uintptr_t OnReceiveSlot = 0x2;
+            inline constexpr uintptr_t OnReceiveSlot = 2;
             inline constexpr uintptr_t OwnerConnOff = 0xf78;
             inline constexpr uintptr_t OwnerConnScanLimit = 0x1200;
             const uintptr_t InterfaceVTable = REBASE(0x76706c0);
@@ -270,7 +269,7 @@ namespace Offsets
         inline constexpr const char* JobNameRecv = "Net PacketReceive";
         inline constexpr const char* JobNameSend = "Net Peer Send";
         inline constexpr uintptr_t rakpeer = 0x1e0;
-        inline constexpr uintptr_t send_idx = 0x19;
+        inline constexpr uintptr_t send_idx = 25;
         const uintptr_t Encrypt = REBASE(0x3262b6c);
         const uintptr_t HandleConnectionState = REBASE(0x4e699c0);
         const uintptr_t LogPacketTrace = REBASE(0x3228f80);
@@ -282,9 +281,9 @@ namespace Offsets
         const uintptr_t convertItemEnumToString = REBASE(0x4db12c0);
         namespace RakPeer
         {
-            inline constexpr uintptr_t recvSlot = 0x1e;
-            inline constexpr uintptr_t sendSlot = 0x19;
-            inline constexpr uintptr_t slotCount = 0x80;
+            inline constexpr uintptr_t recvSlot = 30;
+            inline constexpr uintptr_t sendSlot = 25;
+            inline constexpr uintptr_t slotCount = 128;
             const uintptr_t OnOpenConnectionReply1 = REBASE(0x3249640);
             const uintptr_t Receive = REBASE(0x3231700);
             const uintptr_t SendPacketsToSelf = REBASE(0x322fbe0);
@@ -548,6 +547,15 @@ namespace Offsets
         inline constexpr uintptr_t ViewMatrix = 0x1b0;
         const uintptr_t Pointer = REBASE(0x8d17838);
     } // namespace VisualEngine
+
+    namespace WaitingHybridScriptsJob
+    {
+        inline constexpr uintptr_t destructorSlot = 7;
+        inline constexpr uintptr_t slotCount = 11;
+        inline constexpr uintptr_t stepSlot = 8;
+        const uintptr_t Step = REBASE(0x20e0fe0);
+        const uintptr_t VTable = REBASE(0x756ddc8);
+    } // namespace WaitingHybridScriptsJob
 
     namespace slot_wrapper
     {

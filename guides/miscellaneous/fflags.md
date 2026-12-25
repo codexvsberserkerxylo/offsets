@@ -23,7 +23,7 @@ wowww `sub_4ABE970` is `SetFFlag`!
 # GetFFlag
 search for string `[FLog::ResetFilters] ParseAndSetFilterValue saving {} = {} for {}`, 1st (and only) xref:
 ```c
-    if ( sub_4FD0C90(a1: v40, a2: v41, a3: (__int64)v76, a4: 1) != 0 )
+    if ( sub_4FD0C90(a1: v40, a2: v41, a3: (__int64)v76, a4: 1) != 0 ) // <---- GetFFlag
     {
       if ( (unsigned __int8)qword_870A0E0 >= 6u && BYTE1(qword_870A0E0) >= 5u )
       {
@@ -33,23 +33,31 @@ search for string `[FLog::ResetFilters] ParseAndSetFilterValue saving {} = {} fo
         v50 = (__int64)v41;
         if ( v41[1].m128i_i64[1] >= 0x10uLL )
           v50 = v41->m128i_i64[0];
-        *(_QWORD *)&v64 = "[FLog::ResetFilters] ParseAndSetFilterValue saving {} = {} for {}";
+        *(_QWORD *)&v64 = "[FLog::ResetFilters] ParseAndSetFilterValue saving {} = {} for {}"; // <---- anchor
 ```
 
-boom `sub_4FD0C90` is `GetFFlag`
-
-so the `FFlagPointer` offset is `0x8E1B0D0` / `qword_8E1B0D0`
+`sub_4FD0C90` is `GetFFlag`
 
 # CrashPadPtr
-search for string `crashpad_init_end`, 1st xref, decompile
+search for string `[FLog::CrashReportLog] Failed to initialize crash reporter (CrashReportError: {})`, 1st xref, decompile
 
 ```c
-      qword_8621EE8 = (__int64)SetUnhandledExceptionFilter(lpTopLevelExceptionFilter: TopLevelExceptionFilter); // <--- CrashPadPtr
-      sub_6021C60(a1: 0x16, a2: sub_5268140);
-      v423.m128i_i64[0] = (__int64)"crashpad_init_end"; // <--- anchor
+  if ( qword_8A85848 != 0 )
+  {
+    qword_8A85850 = (__int64)SetUnhandledExceptionFilter(lpTopLevelExceptionFilter: TopLevelExceptionFilter); // <---- CrashPadPtr
+    return sub_6545720(a1: 0x16, a2: sub_56D1D20);
+  }
+  else
+  {
+    if ( (unsigned __int8)qword_8710D90 >= 6u && BYTE1(qword_8710D90) >= 2u )
+    {
+      v11 = sub_56C7EB0(
+              a1: v16[0],
+              a2: v10,
+              a3: "[FLog::CrashReportLog] Failed to initialize crash reporter (CrashReportError: {})"); // <---- anchor
 ```
 
-`qword_8621EE8` is `CrashPadPtr`.
+`qword_8A85850` is `CrashPadPtr`.
 
 # CrashPtr
 string `[LOGCHANNELS + 1] RBXCRASH: %s (%s)`, 1st xref

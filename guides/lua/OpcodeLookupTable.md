@@ -27,4 +27,4 @@ then wow u have `OpcodeDecodeTable`
 
 ## disclaimer
 
-i dont know if this is a reliable way to find these things
+ass guide ill rewrite tomorrow

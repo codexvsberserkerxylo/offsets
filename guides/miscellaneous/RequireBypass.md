@@ -23,3 +23,6 @@ and you will be somewhere like this:
 (the func you are inside is `GetModuleFromVMStateMap` and theres `RaiseError` too as you can see in the pseudocode) 
 
 the big decimal offset (`4 numbers`) is the `RequireBypass` offset (press h to turn it into hex)
+
+
+(in this guide its already hex)

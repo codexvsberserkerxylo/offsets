@@ -103,3 +103,66 @@ you wil be here:
 ```
 
 theres `CastArgs`
+
+# FireMouseHoverEnter, FireMouseHoverLeave
+(easiest way ive found)
+search for string `[FLog::DragDetectorLog] DragDetector::updateMouseState LeftMouseUp`, only xref, decompile:
+
+scroll up till you see this
+```c
+      if ( a3 != 0 )
+      {
+        if ( a3 == 1 )
+        {
+          if ( *(_BYTE *)(a1 + 0x130) != 0 )
+            sub_xxxx(a1, a2, a3: a4); // <---- you want this shit
+          *(_BYTE *)(a1 + 0x130) = 0;
+          v25 = v63;
+          if ( v63 != 0 )
+          {
+            *(_QWORD *)v63 = 0;
+            v26 = *(volatile signed __int32 **)(v25 + 8);
+            *(_QWORD *)(v25 + 8) = 0;
+            if ( v26 != nullptr )
+              sub_751FB0(a1: v26);
+          }
+        }
+        else if ( a3 == 2 )
+        {
+          *(_BYTE *)(a1 + 0x131) = 1;
+        }
+        else if ( a3 == 3 && *(_BYTE *)(a1 + 0x131) != 0 )
+        {
+          sub_4730FE0(a1, a2, a3: a4);
+        }
+      }
+```
+
+(line ~220)
+
+double click it scroll to the last sub_ of it:
+
+```c
+sub_xxxx(a1: (__int64)v14, a2: a1, a3: (__int64)v18, a4: 0);
+```
+
+press x to look at its xrefs, last 2 valid ones are `FireMouseHoverEnter, FireMouseHoverLeave`
+
+
+`FireMouseHoverEnter`'s call will look like this:
+
+```c
+return sub_xxxx(a1: (__int64)v15, a2: a1, a3: (__int64)v20, a4: 1);
+```
+
+`FireMouseHoverLeave`'s call will look like this:
+
+```c
+  result = sub_xxxx(a1: v19, a2: a1, a3: v26, a4: 2, a5: v24);
+  *(_QWORD *)(a1 + 0x138) = 0;
+  v23 = *(volatile signed __int32 **)(a1 + 0x140);
+  *(_QWORD *)(a1 + 0x140) = 0;
+  if ( v23 != nullptr )
+    return sub_751FB0(a1: v23);
+  return result;
+```

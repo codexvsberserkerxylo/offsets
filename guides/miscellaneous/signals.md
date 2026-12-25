@@ -23,23 +23,15 @@ boom `0x178` is `Primitive`, `0x200` is `Overlap`!
 
 
 # FireProximityPrompt
-search for string `ProximityPrompt_Triggered`, 1st xref
+search for string `ProximityPrompt_Triggered`, 1st xref, decompile:
 
-(this might not work in normal ida since idfk its js gonna say "xref not found" or wtv)
-
-```c
-*(__m128 *)v2 = *(__m128 *)"ProximityPrompt_Triggered";
-```
-
-this is where you will be (or strcpy on ida)
-
-then just scroll up and the sub_ at the xref is `FireProximityPrompt` wow:
+you will be here:
 
 ```c
-void __fastcall sub_312C010(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+strcpy(v30, "ProximityPrompt_Triggered");
 ```
 
-takes 4 args
+the function you are in is `FireProximityPrompt`
 
 # FireMouseClick
 pretty much easiest thing ive found:
@@ -63,6 +55,8 @@ make sure that its `0x130` and NOT `0x131`
 
 and thats `FireMouseClick`
 
+(also named `FireLeftMouseClick`)
+
 # FireRightMouseClick
 
 follow the exact same guide as the `FireMouseClick` offset,
@@ -77,39 +71,35 @@ if (*(_BYTE *)(a1 + 0x131)) {
 }
 ```
 
-## so like i cant find any strings for FireMouseHoverLeave and FireMouseHoverEnter, so just use sigs for them ig
-
-# DisconnectConnection
+# ConnectionDisconnect
 search for string `Function Connection.Disconnect is not safe to call in parallel`, 1st xref
 
-boom youre in the `DisconnectConnection` function
+boom youre in the `ConnectionDisconnect` function
 
 # CastArgs
-search for string `Argument %d missing or nil`, 1st xref:
+search for string `Argument %d missing or nil`, 1st xref, decompile
+
+you wil be here:
 
 ```c
-        if (!a6) {
-            sub_4AA81E0(&local_B8, "Argument %d missing or nil", 1); // <--- anchor string
-            v1 = sub_5E19160(&local_B8, 0x80E6698);
-            __debug_break();
-        }
-        *(_QWORD *)a1 = 0;
-        *(_QWORD *)(a1 + 8) = 0;
-        *(_QWORD *)a1 = *(_QWORD *)a6;
-        *(_QWORD *)(a1 + 8) = *(_QWORD *)(a6 + 8);
-        *(_DWORD *)(a1 + 0x10) = *(_DWORD *)(a6 + 0x10);
-        *(_DWORD *)(a1 + 0x14) = *(_DWORD *)(a6 + 0x14);
-        *(_DWORD *)(a1 + 0x18) = *(_DWORD *)(a6 + 0x18);
-        *(_BYTE *)(a1 + 0x1C) = *(_BYTE *)(a6 + 0x1C);
-        *(_BYTE *)(a1 + 0x1D) = *(_BYTE *)(a6 + 0x1D);
-        loc_7F6001:
-        sub_5DF7300(local_30 ^ v2);
-        return;
-    }
-    v1 = sub_7F1B30(a1);
-    local_80 = v1;
-    local_B8 = _mm_setzero_ps();
-    v1 = sub_41C68B0(a2, (_DWORD)((a3 + 1)), &local_80, 1); // <--- castargs
+    sub_4FB2EA0(a1: &pExceptionObject, a2: "Argument %d missing or nil", 1);
 ```
 
-`sub_41C68B0` is `CastArgs`
+2nd sub_ in the whole function is `CastArgs`:
+
+```c
+  _QWORD v22[10]; // [rsp+68h] [rbp-80h] BYREF // <---- start of the func basically
+
+  v21 = a1;
+  if ( a5 >= 1 )
+  {
+    v8 = a3 + 1;
+    v22[0] = sub_7F4590(); // <---- FIRST sub_
+    memset(&v22[1], 0, 0x48);
+    pExceptionObject = 0;
+    v19 = 0;
+    v20 = 0;
+    v9 = sub_xxxx(a1: a2, a2: v8, a3: (__int64)v22, a4: 1, a5: (__int64)&pExceptionObject); // <---- CastArgs (SECOND sub_)
+```
+
+theres `CastArgs`

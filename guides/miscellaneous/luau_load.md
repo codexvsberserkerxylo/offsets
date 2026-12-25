@@ -22,6 +22,8 @@ if you look at the xrefs you will see `~4` xrefs that are in the same func and t
 
 </details>
 
+(idfk how to call this some people say its loadsafe some people say luau_load)
+
 # luau_load detection
 
 search for string `%s: bytecode type version mismatch (expected [%d..%d], got %d)`

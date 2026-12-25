@@ -5,7 +5,7 @@ you will be somewhere like this:
 
 ```c
     if ( v12
-      || (sub_xxxx(a1: v10 + 0x1E0, a2: &v16, a3: v15, a4: 0), BYTE4(v16) != 0) // <--- GetPropertyData
+      || (sub_xxxx(a1: v10 + 0x1E0, a2: &v16, a3: v15, a4: 0), BYTE4(v16) != 0) // <--- GetProperty
       || (v13 = (__int64 *)(*(_QWORD *)(v10 + 0x1F0)
                           + 0x10LL
                           * (unsigned int)(*(_DWORD *)(v10 + 0x1F8)

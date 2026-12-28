@@ -1,30 +1,25 @@
 # OpcodeLookupTable
-search for the string `iterate over` (`luau_execute_false`), 1st xref, decompile (will take around ~5 mins).
 
-okay so now you just need to find a jumptable by just putting the whole pseudocode in any text editor (e.g. sublime text)
-search for `case 0x32LL:` (hex)
+first press **shift + f12**, then **ctrl + f**, then search for the string:
 
-you will see this:
+`%s: bytecode corrupted`
+
+press **ctrl + x** to view the xrefs. there is only 1 xref, click it and press **tab** to decompile.
+
+(this is `luau_load`)
+
+paste everything in a text editor (e.g. sublime text) then press **ctrl + f** and search for `0xFFFFFF00`
+
+you will be somewhere like here:
 
 ```c
-LABEL_24:
-        v7 = (unsigned int *)(v28 + 0xFFFFFFF8);
-        *((_DWORD *)v28 + 0xFFFFFFFE) = *(unsigned __int8 *)sub_26904E0(a1: &unk_7419400, a2: 0x30) // <--- unk is what you want
-                                      | *((_DWORD *)v28 + 0xFFFFFFFE) & 0xFFFFFF00;
-        *((_DWORD *)v1264 + 0xFFFFFFFF) = v30;
-        i6 = (__int64 *)(v5 + 0x50);
-        v10 = *(unsigned __int8 *)sub_26904E0(a1: &unk_7419400, a2: 0x30); // <--- unk is what you want
-        continue;
-      case 0x32LL: // <--- you are here
+          do
+          {
+            v218 = *v217 & 0xFFFFFF00 | unk_77E8920[(unsigned __int8)*v217]; // <--- OpcodeLookupTable
+            *v217 = v218;
+            v217 += (int)sub_xxxxxx(unk_77EBEA0[(unsigned __int8)v218]); // <--- OpcodeDecodeTable
+          }
+          while ( (unsigned __int64)v217 < *(_QWORD *)(v212 + 0x50) + 4LL * *(int *)(v212 + 0xB0) );
 ```
 
-so currently `OpcodeLookupTable` is `unk_7419400` (`0x7419400`)
-
-# OpcodeDecodeTable
-since you found `OpcodeLookupTable` just add `+100` at the end of the address of it, like e.g. addr: `0x7419400` then you put +100: `0x7419500`
-
-then wow u have `OpcodeDecodeTable`
-
-## disclaimer
-
-ass guide ill rewrite tomorrow
+so `OpcodeLookupTable = 0x77E8920` and `OpcodeDecodeTable = 0x77EBEA0`

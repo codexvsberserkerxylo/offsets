@@ -27,7 +27,7 @@ __int64 __fastcall resume_start(__int64 a1, __int64 a2, __int64 a3)
 }
 ```
 
-press **ctrl + x** on `resume_start` to view its xrefs and click the **only** xref.
+press **x** on `resume_start` to view its xrefs and click the **only** xref.
 
 ```c
 __int64 __fastcall sub_24CCB70(__int64 a1, __int64 a2, unsigned int a3)

@@ -1,11 +1,7 @@
 # roblox offsets
 repository with very cool offsets (and guides)
 
-**IMPORTANT**: the offsets i dump should be like atleast ~98% correct since i check which ones are wrong every ~2-3 updates. make an issue if theres an wrong offset (or if theres wrong encs / structs)
-
-**update**: i have verified current structs and encs to be fully working
-
-^ also this update i rechecked every single offset
+**IMPORTANT**: the offsets i dump should be like atleast ~98% correct since i check which ones are wrong every ~2-3 updates. make an issue if theres anything wrong
 
 **REMINDER**: make an issue if i named a offset wrong or something similar, since im using offset names from other offset dumpers i might have some names wrong
 

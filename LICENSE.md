@@ -32,7 +32,7 @@ that took actual work.
 ## You must
 
 1. **Credit.** Any public use of covered material must include visible
-   attribution: my name (nick / codexvsberserkerxylo) and a link to
+   attribution: my name (nick / codexvsberserkerxylo / @skiddingonthescene) and a link to
    [my repo](https://github.com/codexvsberserkerxylo/offsets)
    A line in your README or a comment at the top of the source is fine.
    Hiding credit where nobody will see it does not count.

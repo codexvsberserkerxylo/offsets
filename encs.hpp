@@ -1,7 +1,10 @@
-// dumped by nick (@skiddingonthescene)
-// version-dad5a61e875c45b3
-// date: 2026-12-29 22:58:16
-// success rate: 100.0%
+/*
+    dumped by nick (@skiddingonthescene)
+    version-dad5a61e875c45b3
+    date: 2026-12-29 22:58:16
+    success rate: 100.0%
+    license: OAL-1.0 - https://github.com/codexvsberserkerxylo/offsets
+*/
 
 #pragma once
 #include <helper.hpp>

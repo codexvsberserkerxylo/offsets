@@ -1,12 +1,15 @@
 /*
-  made by nick
-  call after xref means sub_xxxx(string) and the sub is the offset
-  if theres no comments then its the func at xref (function at the xref)
-  atleast credit me if you use these strings
-*/
+    made by nick (@skiddingonthescene)
+    call after xref means sub_xxxx(string) and the sub is the offset
+    if theres no comments then its the func at xref (function at the xref)
+    atleast credit me if you use these strings
 
-// outdated asf now, i probably wont update this
-// use the guides in the guides folder
+    licensed under OAL-1.0, credit + link required:
+    https://github.com/codexvsberserkerxylo/offsets
+
+    outdated asf now, i probably wont update this
+    use the guides in the guides folder
+*/
 
 // luau stuff
 const uintptr_t print = "Breakpoint %s:%d ignored: %s" // or "Current identity is %d"

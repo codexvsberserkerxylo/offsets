@@ -5,6 +5,20 @@ repository with very cool offsets (and guides)
 
 **REMINDER**: make an issue if i named a offset wrong or something similar, since im using offset names from other offset dumpers i might have some names wrong
 
+## license
+
+everything written here (guides, README, headers, docs) is licensed under the
+**Offset Attribution License (OAL-1.0)**, see [LICENSE.md](LICENSE.md).
+
+short version:
+
+- use whatever you want, no permission needed
+- **credit me** (nick / codexvsberserkerxylo / @skiddingonthescene) and link this repo if you use
+  it or build on it. visibly, not buried in a footer
+- say what you modified
+- derivatives stay under a credit-requiring license
+- no selling, no paywalls
+
 # disclaimer
 everything in this repository is strictly for educational and research purposes. i do not support cheating or any other client modifications. i take zero responsibility or liability for how you use this information.
 
